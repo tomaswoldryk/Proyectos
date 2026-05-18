@@ -1,148 +1,227 @@
 # 📱 Telecom Customer Churn Prediction
 
 ## 📌 Overview
-Machine learning model to predict customer churn for a telecom company. Identifies customers at risk of leaving, enabling proactive retention strategies.
+
+This project uses Machine Learning to predict customer churn for a telecom company.  
+The objective is to identify customers at risk of leaving the service and provide insights to improve retention strategies.
+
+---
 
 ## 🎯 Business Problem
-Customer churn is a critical issue for telecom companies. This project aims to:
+
+Customer churn is one of the biggest challenges for telecom companies because acquiring new customers is significantly more expensive than retaining existing ones.
+
+This project aims to:
+
 - Predict which customers are likely to churn
-- Identify key factors driving churn
-- Provide actionable insights for retention teams
+- Identify the key factors driving churn
+- Provide actionable insights for customer retention strategies
+
+---
 
 ## 📊 Dataset
-- **Source:** Kaggle - Telco Customer Churn
+
+- **Source:** Kaggle - Telco Customer Churn Dataset
 - **Records:** 7,043 customers
-- **Features:** 21 columns (demographics, account info, services, charges)
-- **Target:** Churn (Yes/No)
+- **Features:** 21 variables (demographics, account information, services, charges)
+- **Target Variable:** `Churn` (Yes/No)
 
 ### Key Features
+
 | Feature | Description |
-|---------|-------------|
-| tenure | Number of months customer stayed |
-| MonthlyCharges | Monthly bill amount |
-| TotalCharges | Total amount charged |
-| Contract | Type of contract (Month-to-month, One year, Two year) |
-| InternetService | Type of internet service |
-| PaymentMethod | Payment method used |
+|----------|-------------|
+| `tenure` | Number of months the customer stayed |
+| `MonthlyCharges` | Monthly bill amount |
+| `TotalCharges` | Total amount charged |
+| `Contract` | Contract type (Month-to-month, One year, Two year) |
+| `InternetService` | Internet service type |
+| `PaymentMethod` | Payment method used |
 
-## 🔧 Technologies
-- Python 3.9+
-- Pandas, NumPy
-- Scikit-learn (Random Forest, Logistic Regression, SVM, KNN)
-- XGBoost, CatBoost
-- Matplotlib, Seaborn, Plotly
-- Missingno (visualize missing data)
+---
 
-## 📈 Models Performance
+## 🛠️ Technologies Used
+
+- **Python 3.9+**
+- **Pandas** & **NumPy** for data manipulation
+- **Scikit-learn**
+  - Logistic Regression
+  - Random Forest
+  - Support Vector Machine (SVM)
+  - K-Nearest Neighbors (KNN)
+- **Matplotlib** & **Seaborn** for data visualization
+- **Jupyter Notebook**
+
+---
+
+## 📈 Model Performance
 
 | Model | Accuracy | Precision (Churn) | Recall (Churn) | F1-Score |
-|-------|----------|-------------------|----------------|----------|
+|--------|-----------|-------------------|----------------|-----------|
 | Random Forest | 81.4% | 0.71 | 0.51 | 0.59 |
 | Logistic Regression | 80.9% | 0.66 | 0.58 | 0.62 |
 | SVM | 80.8% | 0.69 | 0.50 | 0.58 |
 | KNN | 77.6% | 0.59 | 0.52 | 0.55 |
 
+### Best Model
+**Random Forest** achieved the highest accuracy, while **Logistic Regression** provided a more balanced churn recall score.
+
+---
+
 ## 🔍 Key Insights
 
 ### Top Factors Influencing Churn
-1. **Contract Type** - Month-to-month customers are most likely to churn
-2. **Tenure** - Newer customers have higher churn rates
-3. **Monthly Charges** - Higher charges correlate with higher churn
-4. **Paperless Billing** - Customers with paperless billing churn more
-5. **No Online Security** - Lack of security features increases churn risk
 
-### Visualizations Included
-- Distribution plots for numerical features
-- Correlation heatmap of churn factors
-- Confusion matrices for each model
-- ROC curves comparing model performance
+1. **Contract Type**  
+   Customers with month-to-month contracts are significantly more likely to churn.
 
-## 📁 Project Structure
+2. **Tenure**  
+   New customers are more likely to leave during the first months.
 
+3. **Monthly Charges**  
+   Higher monthly charges correlate with increased churn probability.
+
+4. **Paperless Billing**  
+   Customers using paperless billing show higher churn rates.
+
+5. **Online Security**  
+   Customers without online security services are more likely to churn.
+
+---
+
+## 📊 Visualizations Included
+
+- Distribution plots for numerical variables
+- Correlation heatmap
+- Confusion matrices
+- ROC curves for model comparison
+
+---
+
+## 📂 Project Structure
+
+```text
 customer-churn-prediction/
-&nbsp;&nbsp;├── data/
-&nbsp;&nbsp;│&nbsp;&nbsp; ├── raw/ # Raw dataset
-&nbsp;&nbsp;│ &nbsp;&nbsp;│ &nbsp;&nbsp;└── telco_customer_churn.csv
-&nbsp;&nbsp;│ &nbsp;&nbsp;└── processed/ # Cleaned data
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── churn_data_clean.csv
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── X_train.pkl
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── X_test.pkl
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── y_train.pkl
-&nbsp;&nbsp;│ &nbsp;&nbsp;└── y_test.pkl
-&nbsp;&nbsp;├── notebooks/ # Jupyter notebooks
-&nbsp;&nbsp;│ &nbsp;&nbsp;└── customer_churn.ipynb
-&nbsp;&nbsp;├── models/ # Saved models
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── knn_model.pkl
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── svm_model.pkl
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── random_forest_model.pkl
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── logistic_regression_model.pkl
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── scaler.pkl
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── model_metrics.csv
-&nbsp;&nbsp;│ &nbsp;&nbsp;└── classification_report_.csv
-&nbsp;&nbsp;├── images/ # Visualizations
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── distribution_.png
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── correlation_heatmap.png
-&nbsp;&nbsp;│ &nbsp;&nbsp;├── confusion_matrix_.png
-&nbsp;&nbsp;│ &nbsp;&nbsp;└── roc_curve_.png
-&nbsp;&nbsp;├── README.md
-&nbsp;&nbsp;├── requirements.txt
-&nbsp;&nbsp;└── .gitignore
+│
+├── data/
+│   ├── raw/
+│   │   └── telco_customer_churn.csv
+│   │
+│   └── processed/
+│       ├── churn_data_clean.csv
+│       ├── X_train.pkl
+│       ├── X_test.pkl
+│       ├── y_train.pkl
+│       └── y_test.pkl
+│
+├── notebooks/
+│   └── customer_churn.ipynb
+│
+├── src/
+│   ├── preprocessing.py
+│   ├── train_models.py
+│   ├── evaluate.py
+│   └── utils.py
+│
+├── models/
+│   ├── knn_model.pkl
+│   ├── svm_model.pkl
+│   ├── random_forest_model.pkl
+│   ├── logistic_regression_model.pkl
+│   ├── scaler.pkl
+│   ├── model_metrics.csv
+│   └── classification_report.csv
+│
+├── images/
+│   ├── distribution.png
+│   ├── correlation_heatmap.png
+│   ├── confusion_matrix.png
+│   └── roc_curve.png
+│
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
 
+---
 
 ## 🚀 How to Run
 
 ### 1. Clone the repository
+
 ```bash
 git clone https://github.com/tomaswoldryk/customer-churn-prediction.git
 cd customer-churn-prediction
 ```
-## Install dependencies
 
+### 2. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-## 3. Run the notebook
+### 3. Run the notebook
 
+```bash
 jupyter notebook notebooks/customer_churn.ipynb
+```
 
-## 4. Or run as Python script
+---
 
-python notebooks/customer_churn.py
+## 💻 Example Code
 
-## Sample code
-
-# Load and preprocess data
-df = pd.read_csv("data/raw/telco_customer_churn.csv")
-df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')
-df = df.dropna()
-
-# Train Random Forest model
+```python
+import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
-rf_model = RandomForestClassifier(n_estimators=500, random_state=50)
+
+# Load dataset
+df = pd.read_csv("data/raw/telco_customer_churn.csv")
+
+# Data preprocessing
+df["TotalCharges"] = pd.to_numeric(
+    df["TotalCharges"],
+    errors="coerce"
+)
+
+df.dropna(inplace=True)
+
+# Train model
+rf_model = RandomForestClassifier(
+    n_estimators=500,
+    random_state=50
+)
+
 rf_model.fit(X_train, y_train)
 
-# Predict churn
+# Predictions
 predictions = rf_model.predict(X_test)
+```
 
-## Business Recommendations
+---
+
+## 📌 Business Recommendations
 
 Based on the analysis, the telecom company should:
 
-1. Offer incentives to month-to-month customers to convert to longer contracts
-2. Improve onboarding for new customers (first 12 months are critical)
-3. Improve onboarding for new customers (first 12 months are critical)
-4. Review pricing strategy for high monthly charges
-5. Target retention efforts on customers with paperless billing
+1. Encourage **month-to-month customers** to switch to long-term contracts.
+2. Improve **customer onboarding**, especially during the first year.
+3. Review pricing strategies for customers with **high monthly charges**.
+4. Offer **security-related services** to reduce churn probability.
+5. Focus retention campaigns on **high-risk customer segments**.
 
-## Future Improvements
+---
 
-Implement deep learning models (Neural Networks)
+## 🔮 Future Improvements
 
-Add customer sentiment analysis from support calls
+- Implement **XGBoost** and **CatBoost**
+- Develop a **real-time churn prediction API**
+- Add **customer segmentation**
+- Build an interactive **dashboard using Power BI or Streamlit**
+- Explore **deep learning models**
 
-Create real-time churn prediction API
-
-Develop customer segmentation for targeted campaigns
+---
 
 ## 👤 Author
+
+**Tomás Gómez**
 
 GitHub: [@tomaswoldryk](https://github.com/tomaswoldryk)
